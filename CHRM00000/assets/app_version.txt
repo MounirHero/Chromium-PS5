@@ -1,1 +1,1 @@
-Chromium PS5 v1.0 build 70
+Chromium PS5 v1.0 build 72

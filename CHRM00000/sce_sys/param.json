@@ -15,7 +15,7 @@
   "conceptId": "00000",
   "contentBadgeType": 1,
   "contentId": "UP9000-CHRM00000_00-CHROMIUMPS500000",
-  "contentVersion": "01.000.000",
+  "contentVersion": "01.000.072",
   "downloadDataSize": 256,
   "kernel": {
     "cpuPageTableSize": 268435456,

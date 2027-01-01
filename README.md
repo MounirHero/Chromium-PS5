@@ -4,7 +4,28 @@ Real Chromium running as a native homebrew app on a jailbroken PS5. And I mean t
 
 How? Under the app there is Linux as a library (LKL) plus **gx**, a little "guest executor" that loads Linux programs and turns their syscalls into stuff the console understands. gx is based on [chromium-nx](https://github.com/shodowlo/chromium-nx) by shodowlo (huge thanks) and was ported to x86-64 for this.
 
-Current version: **1.0** (title id CHRM00000). Tested on PS5 firmware 4.00 with kstuff and ShadowMount.
+Current version: **1.0 build 72** (title id CHRM00000). Tested on PS5 firmware 4.00 with kstuff and ShadowMount.
+
+## EDIT 2: build 72, about 2 times faster
+
+This one is all about speed. Measured on my PS5, before and after:
+
+| | Before | Now |
+|---|---|---|
+| Speedometer 3.1 (higher is better) | 5.6 | 11.1 |
+| Opening the app | 6.4 s | 2.3 s |
+| Response of a button | 24 ms | 8 ms |
+| From the controller to the screen | ~33 ms | 5 ms |
+
+- **Web pages are about 2 times faster**, and the app opens almost 3 times faster.
+- **No more stutter**: the cursor doesnt slow down anymore when it moves over the buttons, and scrolling stays at 60 FPS even when you zoom out.
+- **Back and forward are instant** on most sites. The page comes back exactly how you left it, scrolled to the same point.
+- **Cleaner picture**: no more JPEG compression between the browser and the screen.
+- **More room for heavy pages and lots of tabs.** Chromium knows it has 8 GB of memory now, before it thought it had 755 MB.
+- **Graphics option in Settings**: PS5 GPU or software. Before, closing the app from the PS5 menu in the first minute left the GPU off and everything was slow until the next update, now it doesnt happen.
+- Fixed the + on the start page, it opened the keyboard instead of a new tab.
+- Fixed Back, sometimes it didnt bring you back to the start page.
+- Chromium updated to 156.0.8078.159 with its security fixes, and stronger random numbers for encryption.
 
 ## EDIT: new update, what's new in 1.0
 
@@ -42,7 +63,7 @@ The youtube screenshot is taken on a real PS5 (menu, "Take a screenshot"). The o
 ## What it can do
 
 - Pages are rendered by the real engine (Blink + V8), up to 60 FPS. The JIT is on and WebAssembly works. In Settings you find the javascript options **Fast** and **Safe**: if the app closes too early two times in a row it goes to Safe on its own, so you can't get stuck in a crash loop.
-- WebGL 1 and 2 and WebGPU on the console GPU (Vulkan). If the GPU ever makes the app close at start, the next start goes back to software rendering on its own.
+- WebGL 1 and 2 and WebGPU on the console GPU (Vulkan). If the GPU makes the app close at start two times in a row, it goes back to software rendering on its own. You can also choose it yourself in Settings (Graphics).
 - Tabs, up to 12, with tab strip,back/forward/reload/home, an address bar that also searches (Google, DuckDuckGo, Bing or Brave), bookmarks, history and a new tab page. Open tabs come back at the next start. There's also "Reopen closed tab" and "Close tabs to the right" like on desktop Chrome.
 - 2 tabs on screen at the same time: split screen (you can drag the bar in the middle) or one tab as a floating window that you move and resize. Hold a tab and drag it down on the page: left or right = split, middle = floating. It's in the menu aswell, and on the top right.
 - **Translate**. It's the button right after the address bar. It translates the page in place, from any language (detected automatically or chosen by you) to any of 133 languages. What the page loads later gets translated too.Same for the next pages you open on that site. "Show original" brings everything back. By default it translates to the console language, you can change it in the panel or in Settings → Languages. Keep in mind the text of the page is sent to Google Translate.
